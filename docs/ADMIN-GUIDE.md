@@ -55,16 +55,19 @@ Jika restore gagal, jendela menyebut nama file backup "Before restore". Jalankan
 - Di **Cadangan data** ada kartu **Pembaruan program**: versi terpasang dan terbaru, kapan terakhir diperiksa, kotak **Pasang pembaruan otomatis** (matikan bila ingin memasang sendiri; Anda tetap diberi tahu ada versi baru), dan tombol **Perbarui sekarang**. Spanduk yang sama muncul di atas halaman untuk Admin (Staff tidak melihatnya). Perbarui sekarang berjalan paling lama 5 menit kemudian, tidak menunggu EZI sepi, dan EZI restart: semua pengguna terputus sebentar.
 - Bila pemasangan gagal, EZI dinyalakan lagi otomatis dan spanduk menampilkan pesan dengan tombol **Coba lagi**. Pemasangan otomatis yang gagal diulang setelah 24 jam, paling banyak 3 kali per versi. Tidak ada pemulihan otomatis file program; data aman di backup "Before update" (lihat Rollback di bawah).
 
-**PC yang masih versi 1.0 atau 1.1 tidak punya pemeriksa update.** Pasang versi 1.2 **satu kali secara manual** (lihat [INSTALLATION.md](INSTALLATION.md) bagian 7). Data, port, dan opsi lama dipertahankan; setelah itu PC tersebut ikut update otomatis.
+**PC yang masih versi 1.0 atau 1.1 tidak punya pemeriksa update.** Pasang versi terbaru **satu kali secara manual** (lihat [INSTALLATION.md](INSTALLATION.md) bagian 7). Data, port, dan opsi lama dipertahankan; setelah itu PC tersebut ikut update otomatis.
 
 **Update manual:** jalankan installer versi baru di PC host. Installer membuat backup "Before update" sebelum mengganti apa pun (lihat [INSTALLATION.md](INSTALLATION.md) bagian 7).
 
-**Rollback** (jika versi baru bermasalah). Perubahan database tidak bisa dibatalkan begitu saja, jadi rollback memakai backup sebelum update:
+**Rollback** (jika versi baru bermasalah). Perubahan database tidak bisa dibatalkan begitu saja, jadi rollback memakai backup yang dibuat tepat sebelum versi baru dipasang:
 
-1. **Stop EZI** (Start Menu).
-2. Jalankan installer **versi sebelumnya**.
-3. **Restore dari backup**, lalu pilih file backup **"Before update"** terbaru.
-4. Periksa data. Jangan pernah memulihkan database tanpa backup "Before update".
+1. **Matikan pembaruan otomatis**, kalau tidak EZI akan memasang versi baru itu lagi: di **Cadangan data**, hilangkan centang **Pasang pembaruan otomatis**. Bila halaman EZI tidak bisa dibuka, jalankan di PowerShell Administrator: `New-Item -ItemType File -Force "C:\ProgramData\EZI\update\flags\auto-update.off"`.
+2. Di `C:\ProgramData\EZI\backups`, **catat nama file "before-update"** yang tanggalnya saat versi baru dipasang. Salin file itu ke tempat lain.
+3. **Stop EZI** (Start Menu).
+4. Jalankan installer **versi sebelumnya**. Installer ini juga membuat backup "before-update" baru dari data versi baru: **bukan** file itu yang dipulihkan.
+   - Khusus kembali dari 1.3 ke 1.2: sesudah pemasangan, hapus folder yang namanya diawali `202612` di `C:\Program Files\EZI\app\prisma\migrations` (minta izin Administrator). Tanpa ini, langkah Restore menerapkan lagi perubahan database versi 1.3 pada data lama.
+5. **Restore dari backup**, lalu pilih file yang Anda catat di langkah 2.
+6. Periksa data. Data yang dibuat sesudah versi baru dipasang tidak ikut. Jangan pernah memulihkan database tanpa backup "before-update". Nyalakan lagi pembaruan otomatis hanya sesudah ada rilis perbaikan.
 
 ### QR code dan foto barang
 
@@ -92,3 +95,27 @@ Halaman Reports, Items, dan Dashboard punya tombol **Export Excel**. File Excel 
 ## 8. Log
 
 **Start Menu > EZI Inventory > Lihat log** membuka `C:\ProgramData\EZI\logs` (Windows bisa meminta izin Administrator). Isinya: log install/update/restore/uninstall, log service, dan `ezi-error.log`. Kirim file log terbaru ke pengelola IT saat melapor masalah.
+
+## 9. Baru di versi 1.3.1
+
+Tampilan web dan EZI Desktop diganti. Alur lama tetap sama; yang bertambah ada di bawah ini.
+
+### Pengembalian sebagian dan kondisi barang
+
+Saat **Catat pengembalian**, isi untuk tiap barang berapa yang **Baik**, **Rusak**, dan **Hilang**. Boleh sebagian dan boleh berkali-kali; pinjaman tetap "dipinjam" sampai semuanya tercatat. **Hanya yang Baik yang menambah stok.** Rusak dan hilang tercatat di pinjaman. Bila barang rusak sudah diperbaiki, masukkan lagi lewat penyesuaian stok.
+
+### Pengingat jatuh tempo
+
+Pinjaman yang harus kembali dalam 3 hari (atau sudah terlambat) tampil di Beranda, di daftar peminjaman, dan sebagai angka di menu **Peminjaman**. Pengingat hanya ada di dalam EZI; tidak ada email atau notifikasi Windows.
+
+### Hitung Stok (Admin)
+
+1. Buka **Hitung Stok > + Hitung baru**, beri nama, lalu pilih barang awalnya: semua barang aktif, satu area, satu jenis, satu tempat simpan, atau barang pilihan.
+2. Isi jumlah yang ada di rak (atau pakai **Scan**). Angka tersimpan sementara dan **stok belum berubah**.
+3. Tekan **Simpan**. Semua selisih disesuaikan sekaligus, lalu kolom dikosongkan untuk hitungan berikutnya. Tiap simpan masuk riwayat dan bisa diekspor ke Excel.
+
+Simpan **ditolak** bila ada barang yang akan menjadi negatif atau sudah nonaktif, atau bila sesudah dihitung ada penyesuaian atau pembatalan transaksi untuk barang yang selisih. Hitung ulang barang yang disebut di pesan. Menghapus hitung stok menghapus daftar dan riwayatnya; penyesuaian stok yang sudah dibuat tetap ada.
+
+### Scan QR lewat foto
+
+Tombol **Scan** ada di halaman Barang, barang keluar, form peminjaman, dan Hitung Stok. Di HP, tombol itu membuka kamera: foto label QR-nya, atau ketik kodenya bila tidak terbaca. Foto tidak dikirim ke server. Di EZI Desktop, pilih file foto atau ketik kodenya. Kamera langsung (tanpa memotret) belum tersedia.

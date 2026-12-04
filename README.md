@@ -1,6 +1,6 @@
 # EZI Inventory — unduhan
 
-EZI adalah sistem inventaris kantor kecil yang berjalan di satu PC Windows di jaringan lokal. PC dan HP lain di kantor membukanya lewat browser. EZI mencatat barang, stok masuk dan keluar, peminjaman, permintaan pembelian, dan pengeluaran, lengkap dengan laporan, export Excel, dan backup database. Ada dua peran: Admin dan Staff. Tampilan dalam Bahasa Indonesia (bisa diganti ke English).
+EZI adalah sistem inventaris kantor kecil yang berjalan di satu PC Windows di jaringan lokal. PC dan HP lain di kantor membukanya lewat browser. EZI mencatat barang, stok masuk dan keluar, peminjaman (termasuk pengembalian sebagian dan pengingat jatuh tempo), hitung stok, permintaan pembelian, dan pengeluaran, lengkap dengan laporan, export Excel, dan backup database. Ada dua peran: Admin dan Staff. Tampilan dalam Bahasa Indonesia (bisa diganti ke English).
 
 Repo ini hanya berisi installer dan panduan. Kode sumber disimpan di repo terpisah.
 
