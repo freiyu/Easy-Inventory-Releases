@@ -50,7 +50,7 @@ Jika muncul pesan **"Instalasi EZI GAGAL"**, tidak ada data lama yang disentuh. 
 1. Browser membuka EZI di `http://localhost:3000`.
 2. Halaman **setup** meminta data **Admin pertama** (nama, email, password). Isi dan simpan baik-baik.
 3. Halaman ini hanya muncul **sekali**. Setelah itu EZI langsung menampilkan halaman login.
-4. Disarankan segera membuat **Admin kedua** di menu Users, karena Admin tidak boleh menyetujui permintaannya sendiri (lihat [ADMIN-GUIDE.md](ADMIN-GUIDE.md)).
+4. Disarankan segera membuat **Admin kedua** di menu Users, supaya EZI tetap bisa dikelola bila satu Admin lupa password (lihat [ADMIN-GUIDE.md](ADMIN-GUIDE.md)).
 
 ## 6. Yang terpasang di PC
 
@@ -81,6 +81,8 @@ Unduh installer versi baru, lalu jalankan seperti biasa. Installer mengenali EZI
 Data dan password tidak berubah. Halaman pilihan di installer menampilkan pilihan Anda yang sekarang; ubah hanya jika memang perlu. Jika update bermasalah, ikuti bagian "Rollback" di [ADMIN-GUIDE.md](ADMIN-GUIDE.md).
 
 **Dari versi 1.2 ke 1.3.1.** PC versi 1.2 memperbarui diri otomatis (kecuali pembaruan otomatis dimatikan). Struktur database diperbarui otomatis, sesudah backup "Before update". Pinjaman lama yang sudah selesai dicatat sebagai dikembalikan dalam keadaan baik. Sesudah update, tekan Ctrl+F5 di browser.
+
+**Dari versi 1.3.1 ke 1.3.2.** PC versi 1.3.1 memperbarui diri otomatis (kecuali pembaruan otomatis dimatikan). Struktur database diperbarui otomatis, sesudah backup "Before update"; tidak ada data lama yang diubah. Sesudah update, tekan Ctrl+F5 di browser.
 
 **Dari versi 1.0 atau 1.1 (satu kali, manual).** Versi sebelum 1.2 tidak bisa memperbarui dirinya sendiri, jadi pasang versi terbaru sekali dengan installer seperti di atas (klik ganda dan tekan Berikutnya; pilihan lama sudah terisi). Setelah itu EZI memperbarui diri otomatis (lihat [ADMIN-GUIDE.md](ADMIN-GUIDE.md) bagian 4). Tanpa jendela, dari PowerShell **Administrator**:
 
